@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen-Z Fonts Generator</title>
+    <style>
+        :root { --bg: #f0f2f5; --text: #333; --card: #fff; --primary: #6200ea; }
+        .dark-mode { --bg: #121212; --text: #eee; --card: #1e1e1e; --primary: #bb86fc; }
+        body { font-family: 'Segoe UI', sans-serif; text-align: center; background: var(--bg); color: var(--text); margin: 0; transition: 0.3s; }
+        header { background: var(--primary); color: white; padding: 20px; font-size: 28px; font-weight: bold; }
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+        input { padding: 15px; width: 100%; box-sizing: border-box; border-radius: 12px; border: 2px solid #ddd; margin-bottom: 10px; }
+        .controls { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .font-item { background: var(--card); padding: 15px; border-radius: 10px; border: 1px solid #444; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .copy-btn { background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+        footer { padding: 20px; font-size: 14px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+<header>Gen-z fonts</header>
+
+<div class="container">
+    <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+    <br><br>
+    <input type="text" id="inputName" placeholder="Apna naam likhein..." oninput="generateFonts()">
+    
+    <select id="category" onchange="generateFonts()">
+        <option value="All">All Categories</option>
+        <option value="Bold">Bold</option>
+        <option value="Fancy">Fancy</option>
+    </select>
+
+    <div id="result"></div>
+</div>
+
+<footer>Created by itsdanny_63</footer>
+
+<script>
+    const fontData = [
+        { name: "Bold", style: (t) => t.toUpperCase(), cat: "Bold" },
+        { name: "Fancy", style: (t) => "✨" + t + "✨", cat: "Fancy" },
+        { name: "Box", style: (t) => "🔲" + t + "🔲", cat: "Fancy" }
+    ];
+
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+
+    function generateFonts() {
+        const text = document.getElementById('inputName').value;
+        const cat = document.getElementById('category').value;
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '';
+        
+        if(!text) return;
+
+        fontData.filter(f => cat === "All" || f.cat === cat).forEach(f => {
+            let div = document.createElement('div');
+            div.className = 'font-item';
+            div.innerHTML = `<span>${f.style(text)}</span> <button class="copy-btn" onclick="copyText('${f.style(text)}')">Copy</button>`;
+            resultDiv.appendChild(div);
+        });
+    }
+
+    function copyText(txt) {
+        navigator.clipboard.writeText(txt);
+        alert("Copied: " + txt);
+    }
+</script>
+
+</body>
+</html>
